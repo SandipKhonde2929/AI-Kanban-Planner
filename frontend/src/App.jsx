@@ -1,4 +1,4 @@
-
+```jsx
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { useAuth } from './AuthContext.jsx'
 
@@ -71,14 +71,18 @@ export default function App() {
       <Route
         path="/login"
         element={
-          user ? <Navigate to={defaultRoute} replace /> : <AuthPage />
+          user
+            ? <Navigate to={defaultRoute} replace />
+            : <AuthPage mode="login" />
         }
       />
 
       <Route
         path="/register"
         element={
-          user ? <Navigate to={defaultRoute} replace /> : <AuthPage />
+          user
+            ? <Navigate to={defaultRoute} replace />
+            : <AuthPage mode="register" />
         }
       />
 
@@ -164,3 +168,4 @@ export default function App() {
     </Routes>
   )
 }
+```
