@@ -1,0 +1,88 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme */
+:root {
+  --app-bg: #f5f6fa;
+  --surface: #ffffff;
+  --ink: #1e293b;
+  --muted: #64748b;
+  --primary: #6366f1;
+  --border: #e8eaf0;
+}
+
+body {
+  @apply antialiased font-sans;
+  background: var(--app-bg);
+  color: var(--ink);
+  margin: 0;
+  min-width: 320px;
+}
+
+/* Typography */
+h1, h2, h3, h4 {
+  @apply font-display;
+}
+
+/* Dashboard panels */
+.dashboard-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+/* Kanban columns */
+.kanban-column {
+  background: #eef0f6;
+  border-radius: 14px;
+  min-height: 300px;
+  padding-bottom: 12px;
+}
+
+/* Task cards */
+.task-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.task-card:hover {
+  box-shadow: 0 5px 16px rgba(15, 23, 42, 0.08);
+  transform: translateY(-2px);
+}
+
+/* Buttons */
+button {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
