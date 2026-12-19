@@ -1,4 +1,4 @@
-# Kanban Planner (看板)
+# Kanban Planner 
 
 AI-powered Kanban task planner. Type a goal, Gemini splits it into small tasks, drag cards across
 **To-Do → In Progress → Review → Done**, and when a card reaches Done an AI summary is written in the background.
