@@ -1,28 +1,48 @@
+
 pipeline {
     agent any
 
     stages {
-        stage('Checkout') {
+
+        stage('Verify Tools') {
             steps {
-                echo 'GitHub repository connected successfully!'
+                echo 'Checking installed tools...'
+                bat 'java -version'
+                bat 'mvn -version'
+                bat 'node --version'
+                bat 'npm --version'
             }
         }
 
-        stage('Build') {
+        stage('Backend Build') {
             steps {
-                echo 'AI Kanban Planner Build Started'
+                dir('backend') {
+                    echo 'Building Spring Boot Backend...'
+                    bat 'mvn clean package'
+                }
             }
         }
 
-        stage('Test') {
+        stage('Frontend Build') {
             steps {
-                echo 'Running tests...'
+                dir('frontend') {
+                    echo 'Building React Frontend...'
+                    bat 'npm ci'
+                    bat 'npm run build'
+                }
+            }
+        }
+
+        stage('Archive Artifacts') {
+            steps {
+                archiveArtifacts artifacts: 'backend/target/*.jar, frontend/dist/**',
+                                 fingerprint: true
             }
         }
 
         stage('Success') {
             steps {
-                echo 'CI/CD Pipeline Completed!'
+                echo 'AI Kanban Planner Build Completed Successfully!'
             }
         }
     }
