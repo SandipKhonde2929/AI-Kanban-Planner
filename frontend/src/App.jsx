@@ -1,4 +1,4 @@
-```jsx
+
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { useAuth } from './AuthContext.jsx'
 
@@ -168,5 +168,3 @@ export default function App() {
     </Routes>
   )
 }
-
-```
